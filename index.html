@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e3f0fb">
+<title>Neferpitou Cat Clinic | Cat Care Quest</title>
+<style>
+:root{--ink:#20233f;--muted:#667089;--purple:#4b5cb4;--purple-dark:#29366f;--lavender:#eaf0fc;--pink:#f4eaf4;--rose:#b96893;--sky:#e3f0fb;--mint:#e7f3ea;--cream:#f8faff;--line:#e1e8f4;--photo:url("assets/neferpitou-clinic.webp")}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit}
+header{min-height:80px;background:#fffefa;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px clamp(18px,6vw,88px);border-bottom:1px solid var(--line);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:18px;font-weight:800;white-space:nowrap}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:650;margin-top:2px}
+.logo{width:52px;height:52px;flex:none;border:2px solid white;border-radius:16px;background-color:var(--sky);background-image:var(--photo);background-position:center 0;background-size:auto 560%;box-shadow:0 3px 12px #75618a22}
+nav{display:flex;align-items:center;gap:clamp(12px,2.5vw,30px);color:var(--muted);font-size:13px;font-weight:650}
+nav a:hover{color:var(--purple)}
+.staff{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;background:var(--purple-dark);color:#fff;padding:12px 17px;font-size:13px;font-weight:750;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:42px 26px 64px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:36px;min-height:600px}
+.kicker{display:inline-flex;align-items:center;gap:8px;border-radius:30px;padding:9px 14px;background:var(--lavender);color:var(--purple-dark);font-size:12px;font-weight:800}
+.kicker i{width:9px;height:9px;border-radius:50%;background:var(--rose)}
+h1{font-size:clamp(39px,5.3vw,66px);letter-spacing:-2.8px;line-height:1.04;color:var(--ink);margin:20px 0 18px}
+h1 span{color:var(--purple)}
+.intro{max-width:560px;font-size:17px;line-height:1.7;color:var(--muted);margin:0 0 20px}
+.promises{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}
+.promise{background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 11px;color:#5f566a;font-size:11px;font-weight:700}
+.promise b{color:#6d9a77;margin-right:4px}
+.actions{display:flex;gap:11px;flex-wrap:wrap}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:12px;font-size:13px;font-weight:800}
+.primary{background:var(--purple);color:#fff;box-shadow:0 8px 18px #7964a12b}
+.secondary{background:#fff;color:var(--purple-dark);border:1px solid #ddd3e7}
+.hero-photo{height:auto;aspect-ratio:2/3;max-width:360px;width:100%;justify-self:center;position:relative;overflow:hidden;border:7px solid #fff;border-radius:30px;background:linear-gradient(145deg,var(--sky),var(--lavender) 60%,var(--pink));box-shadow:0 22px 55px #29366f20}
+.hero-photo:before{content:"";position:absolute;inset:0;background-image:var(--photo);background-size:cover;background-position:center center;background-repeat:no-repeat}
+.caption{position:absolute;left:14px;right:14px;bottom:13px;padding:12px 14px;border-radius:15px;background:#fffffff2;box-shadow:0 8px 24px #40355118}
+.caption strong{display:block;font-size:13px}.caption span{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.quest{margin-top:48px;padding:32px;border-radius:28px;background:linear-gradient(135deg,var(--lavender),var(--pink) 55%,var(--sky));border:1px solid var(--line)}
+.section-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--purple);font-weight:850}
+h2{font-size:clamp(26px,3.5vw,39px);line-height:1.12;letter-spacing:-1.2px;color:var(--ink);margin:8px 0}
+.section-copy{max-width:660px;color:var(--muted);line-height:1.6;font-size:14px;margin:0}
+.progress{display:flex;align-items:center;gap:9px;border:1px solid #e6dcef;background:#fff;border-radius:14px;padding:11px 13px;color:var(--purple-dark);font-size:12px;font-weight:800;white-space:nowrap}
+.progress span{font-size:17px;color:#d3a54d}
+.station-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.station{min-height:200px;padding:18px;border:1px solid #ece4ef;border-radius:19px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s}
+.station:hover{transform:translateY(-3px);border-color:#a9b9e4}
+.station.done{border-color:#8bb493;background:#fbfffb}
+.station-head{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:12px}
+.station-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:23px}
+.station:nth-child(3n+1) .station-icon{background:var(--mint)}
+.station:nth-child(3n+2) .station-icon{background:var(--lavender)}
+.station:nth-child(3n) .station-icon{background:var(--pink)}
+.station-number{color:#9b90a5;font-size:11px;font-weight:800}
+.station h3{margin:0 0 6px;color:var(--ink);font-size:16px}
+.station p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.station-action{margin-top:auto;padding-top:14px;color:var(--purple-dark);font-size:11px;font-weight:850}
+.station.done .station-action{color:#52825b}
+.quest-note{display:flex;gap:10px;margin-top:15px;padding:13px 15px;border-radius:14px;background:#ffffffc9;color:#655b6b;font-size:12px;line-height:1.55}
+.gentle{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:44px;align-items:center}
+.gentle-intro{padding:18px 4px}.gentle-intro p{color:var(--muted);font-size:14px;line-height:1.7}
+.gentle-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gentle-step{padding:17px 14px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.step-icon{font-size:24px}.gentle-step h3{margin:10px 0 6px;font-size:14px}
+.gentle-step p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.grownup{margin-top:30px;padding:22px 24px;border-radius:20px;background:#fff;border:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
+.grownup-icon{width:42px;height:42px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:21px;flex:none}
+.grownup h2{font-size:19px;margin:1px 0 6px}.grownup p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+footer{max-width:1180px;margin:auto;padding:0 26px 26px;color:#857b8c;font-size:11px;display:flex;justify-content:space-between;gap:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.cat-gallery{max-width:1180px;margin:42px auto 0;padding:32px;border:1px solid var(--line);border-radius:28px;background:#fff}.gallery-heading h2{margin:8px 0 0}.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.cat-card{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 10px 24px #29366f0d}.cat-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.cat-caption{padding:14px 16px}.cat-caption h3{margin:0;color:var(--ink);font-size:15px}
+.contact-section{max-width:1180px;margin:42px auto 0;padding:32px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,var(--lavender),#fff 55%,var(--sky))}.contact-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}.contact-intro h2{font-size:clamp(30px,4vw,42px);margin:10px 0 13px}.contact-intro p{max-width:420px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}.contact-hint{margin-top:20px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#ffffffc9;color:var(--muted);font-size:12px;line-height:1.6}.contact-hint strong{display:block;color:var(--ink);margin-bottom:4px}.contact-form{padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff}.contact-field{margin-bottom:16px}.contact-field label{display:block;margin-bottom:7px;color:var(--ink);font-size:12px;font-weight:800}.contact-field input,.contact-field select,.contact-field textarea{display:block;width:100%;border:1px solid #d6dfef;border-radius:11px;padding:12px 13px;color:var(--ink);background:#fcfdff;font:inherit;font-size:13px;outline:none}.contact-field input:focus,.contact-field select:focus,.contact-field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #4b5cb420}.contact-field textarea{min-height:150px;resize:vertical;line-height:1.55}.contact-send{border:0;border-radius:11px;background:var(--purple-dark);color:#fff;padding:13px 18px;font-size:13px;font-weight:800;cursor:pointer}.contact-note{margin:11px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
+@media(max-width:850px){.contact-layout{grid-template-columns:1fr;gap:20px}header{padding:10px 18px}nav{gap:14px}nav a{display:none}.hero{grid-template-columns:1fr;gap:22px}.hero-photo{height:auto;max-width:390px}.station-grid{grid-template-columns:repeat(2,1fr)}.section-top{align-items:flex-start;flex-direction:column}.gentle{grid-template-columns:1fr;gap:8px}.gentle-intro{padding:8px 2px}}
+@media(max-width:560px){.cat-gallery{padding:22px 15px;margin-top:28px}.cat-grid{grid-template-columns:1fr}.contact-section{padding:22px 15px;margin-top:28px}.contact-form{padding:18px}header{min-height:70px}.brand{font-size:15px}.brand small{font-size:10px}.logo{width:46px;height:46px}.staff{padding:10px 12px;font-size:11px}main{padding:28px 17px 48px}.intro{font-size:15px}h1{letter-spacing:-1.8px}.hero-photo{height:auto;max-width:340px;border-width:5px}.quest{padding:22px 15px;border-radius:22px;margin-top:34px}.station-grid{grid-template-columns:1fr}.station{min-height:174px}.gentle-steps{grid-template-columns:1fr}.gentle-step{display:grid;grid-template-columns:35px 1fr;column-gap:9px;padding:15px}.step-icon{grid-row:span 2}.gentle-step h3{margin:2px 0 5px}.grownup{padding:17px}footer{padding:0 17px 22px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.station{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#home" aria-label="Neferpitou Cat Clinic home"><span class="logo" role="img" aria-label="Doctor Neferpitou"></span><span>Neferpitou<small>Cat Clinic</small></span></a>
+  <nav aria-label="Main navigation"><a href="#contact">Contact Us</a><a class="staff" href="/openemr">Staff Login</a></nav>
+</header>
+<main id="home">
+  <section class="hero">
+    <div>
+      <div class="kicker"><i></i> A calm vet visit, made for cats</div>
+      <h1>Gentle vet care for<br><span>every cat.</span></h1>
+      <p class="intro">Welcome to Neferpitou Cat Clinic. We provide gentle, cat-focused care and use our special Dr. Blythe Method to help cats feel safe and comfortable as they recover.</p>
+      <div class="promises"><div class="promise"><b>✓</b>Calm, gentle handling</div><div class="promise"><b>✓</b>Your cat’s person stays nearby</div><div class="promise"><b>✓</b>Follow your cat’s pace</div></div>
+    </div>
+    <div class="hero-photo"><div class="caption"><strong>Neferpitou Cat Clinic</strong><span>Gentle care for every cat</span></div></div>
+  </section>
+    <section class="cat-gallery" aria-labelledby="cat-gallery-title">
+    <div class="gallery-heading"><div class="eyebrow">Our feline friends</div><h2 id="cat-gallery-title">Cats at Neferpitou</h2></div>
+    <div class="cat-grid">
+      <article class="cat-card"><img src="assets/cat-ginger-tabby.jpg" alt="A curious ginger tabby relaxing on a soft blanket in the clinic." loading="lazy"><div class="cat-caption"><h3>Ginger tabby</h3></div></article>
+      <article class="cat-card"><img src="assets/cat-silver-persian.jpg" alt="A fluffy silver Persian resting comfortably on an exam table." loading="lazy"><div class="cat-caption"><h3>Silver Persian</h3></div></article>
+      <article class="cat-card"><img src="assets/cat-seal-point-siamese.jpg" alt="A seal-point Siamese sitting calmly in an open carrier." loading="lazy"><div class="cat-caption"><h3>Seal-point Siamese</h3></div></article>
+    </div>
+  </section>
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="contact-layout">
+      <div class="contact-intro"><div class="eyebrow">Contact our team</div><h2 id="contact-title">We’re here to help.</h2><p>Send a message to Neferpitou Cat Clinic. Choose the email address for the person you want to contact, add a subject, and tell us how we can help.</p></div>
+      <form class="contact-form" id="contact-form">
+        <div class="contact-field"><label for="recipient">Send to</label><select id="recipient" name="recipient" required><option value="Info@neferpitou.clinic">Info@neferpitou.clinic</option><option value="Pitou@neferpitou.clinic">Pitou@neferpitou.clinic</option><option value="Pouf@neferpitou.clinic">Pouf@neferpitou.clinic</option><option value="Youpi@neferpitou.clinic">Youpi@neferpitou.clinic</option></select></div>
+        <div class="contact-field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" maxlength="150" placeholder="What is your message about?" required></div>
+        <div class="contact-field"><label for="message-body">Message</label><textarea id="message-body" name="body" placeholder="Write your message here…" required></textarea></div>
+        <button class="contact-send" type="submit">Send message →</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><span>Neferpitou Cat Clinic · A playful guide to feline wellness</span><span>Kindness · Care · Courage</span></footer>
+<script>
+document.getElementById("contact-form").addEventListener("submit",function(event){
+  event.preventDefault();
+  const recipient=document.getElementById("recipient").value;
+  const subject=document.getElementById("subject").value.trim();
+  const body=document.getElementById("message-body").value.trim();
+  window.location.href="mailto:"+recipient+"?"+new URLSearchParams({subject,body}).toString();
+});
+</script>
+</body>
+</html>
